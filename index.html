@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Tech World - Parking dApp 🚗 | Assignment 3</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Content Security Policy to allow necessary resources -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self' https://cdn.jsdelivr.net;
+        script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;
+        style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;
+        connect-src 'self' http://localhost:8545 ws://localhost:8545 https://*.infura.io;
+        font-src 'self' https://cdn.jsdelivr.net;
+        img-src 'self' data: https:;
+    ">
+    
+    <!-- Ethers.js (Browser Version) -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Blockchain Tech World 🚀</div>
+        <ul class="nav-links">
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="VSLIVE.html">🎬 VS LIVE</a></li>
+            <li><a href="#">📞 Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>🅿️ Blockchain Parking dApp <span class="assignment3-badge">Assignment 3 🎯</span></h1>
+        <p>🎀 Decentralized parking slot reservation system using Truffle + Ganache</p>
+        
+        <div class="truffle-info">
+            <strong>🛠️ Assignment 3 Setup:</strong> 
+            <p>Using Truffle Framework & Ganache Local Blockchain</p>
+            <span class="emoji-decoration">🐭</span>
+            <span class="emoji-decoration emoji-bounce">👆</span>
+            <span class="emoji-decoration emoji-spin">✨</span>
+            <span class="emoji-decoration emoji-pulse">💫</span>
+        </div>
+
+        <!-- Connect MetaMask -->
+        <button id="connectButton" class="connect-btn">🔗 Connect MetaMask</button>
+        <p id="walletAddress" class="wallet-address"></p>
+        
+        <!-- Network Status -->
+        <div id="networkStatus" class="network-status"></div>
+    </section>
+
+    <hr>
+
+    <!-- PARKING SLOT RESERVATION SECTION -->
+    <section class="container">
+
+        <h2>🚗 Parking Slot Reservation System</h2>
+        <p>🎪 Manage and reserve your parking slots using Truffle-deployed smart contract</p>
+
+        <!-- Contract Info -->
+        <div class="card contract-info">
+            <h3>📄 Contract Information (Truffle Deployment)</h3>
+            <p><strong>📍 Contract Address:</strong> <span id="contractAddressDisplay">Not deployed yet - Run truffle migrate first</span></p>
+            <p><strong>🌐 Network:</strong> <span id="networkInfo">Not connected</span></p>
+            <p><strong>🅿️ Slot Count:</strong> <span id="totalSlots">0</span></p>
+            <p><strong>🛠️ Deployment Tool:</strong> Truffle Framework</p>
+            <p><strong>⚡ Blockchain:</strong> Ganache (Local)</p>
+        </div>
+
+        <!-- Add Slot (Owner Only) -->
+        <div class="card">
+            <h3>➕ Add Parking Slot (Owner Only) 👑</h3>
+            <input type="text" id="slotLabel" placeholder="🎯 Slot Label e.g., A1, B2, C3">
+            <button id="addSlotBtn" class="btn">🎪 Add Slot</button>
+            <p id="addSlotResult"></p>
+        </div>
+
+        <!-- Reserve Slot -->
+        <div class="card">
+            <h3>🅿️ Reserve Slot</h3>
+            <input type="number" id="reserveSlotId" placeholder="🔢 Slot ID (e.g., 1, 2, 3)" min="1">
+            <input type="number" id="reserveDuration" placeholder="⏰ Duration in seconds (e.g., 3600)" min="1" max="2592000">
+            <button id="reserveBtn" class="btn">✅ Reserve Slot</button>
+            <p id="reserveResult"></p>
+        </div>
+
+        <!-- View Available Slots -->
+        <div class="card">
+            <h3>📋 Available Slots</h3>
+            <button id="viewSlotsBtn" class="btn">🔄 Refresh Available Slots</button>
+            <div id="slotsList"></div>
+        </div>
+
+        <!-- Slot Information -->
+        <div class="card">
+            <h3>🔍 Check Slot Status</h3>
+            <input type="number" id="checkSlotId" placeholder="🔢 Enter Slot ID to check" min="1">
+            <button id="checkSlotBtn" class="btn">🔎 Check Slot</button>
+            <div id="slotStatus"></div>
+        </div>
+
+        <!-- Release Slot -->
+        <div class="card">
+            <h3>🔓 Release Slot (Occupant Only)</h3>
+            <input type="number" id="releaseSlotId" placeholder="🔢 Enter Slot ID to release" min="1">
+            <button id="releaseSlotBtn" class="btn">🎈 Release Slot</button>
+            <p id="releaseResult"></p>
+        </div>
+
+        <!-- Assignment 3 Instructions -->
+        <div class="card" style="background: #e3f2fd;">
+            <h3>📋 Assignment 3 Setup Instructions 🎓</h3>
+            <div class="slot-info">
+                <div>
+                    <strong>1. 🛠️ Install Tools:</strong><br>
+                    <code>npm install -g truffle ganache-cli</code>
+                </div>
+                <div>
+                    <strong>2. 📁 Initialize Project:</strong><br>
+                    <code>truffle init</code>
+                </div>
+                <div>
+                    <strong>3. 🚀 Deploy Contract:</strong><br>
+                    <code>truffle migrate</code>
+                </div>
+                <div>
+                    <strong>4. 🔗 Connect MetaMask:</strong><br>
+                    Localhost:7545 🎯
+                </div>
+                <div>
+                    <strong>5. 🎪 Test dApp:</strong><br>
+                    Add slots & make reservations! 🎉
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer style="text-align: center; padding: 2rem; color: white; background: rgba(0,0,0,0.3); margin-top: 3rem;">
+        <p>🎀 Blockchain Tech World - Parking Reservation dApp | Assignment 3 - Truffle & Ganache 🚀</p>
+        <p><small>MG3012 - Blockchain Technology for Business 🎓</small></p>
+        <div style="margin-top: 1rem;">
+            <span class="emoji-decoration">🐭</span>
+            <span class="emoji-decoration">👆</span>
+            <span class="emoji-decoration">✨</span>
+            <span class="emoji-decoration">💫</span>
+            <span class="emoji-decoration">🎀</span>
+            <span class="emoji-decoration">🚗</span>
+            <span class="emoji-decoration">🅿️</span>
+            <span class="emoji-decoration">🎯</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
